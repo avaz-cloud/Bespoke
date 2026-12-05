@@ -295,6 +295,14 @@ section{scroll-margin-top:24px}
 
 /* ===== ABOUT ===== */
 .about-person .grid{row-gap:clamp(32px,4vw,56px);align-items:start}
+.p-quote{margin:clamp(56px,7vw,112px) 0 0;row-gap:24px;align-items:start}
+.p-quote blockquote{margin:0;display:grid;gap:18px;grid-column:5/12;grid-row:1}
+.p-quote figcaption{grid-column:1/5;grid-row:1;padding-top:.5em}
+.p-quote p{font:400 clamp(21px,2vw,27px)/1.5 var(--serif);color:var(--ink);text-wrap:pretty;max-width:52ch}
+.p-quote .q{color:var(--sage);font-size:2em;line-height:0;vertical-align:-.32em}
+.p-quote .q:first-child{margin-right:.08em}.p-quote .q:last-child{margin-left:.06em}
+.p-quote figcaption{display:grid;gap:2px;font:400 15px/1.45 var(--sans);color:var(--ink-muted)}
+.p-quote figcaption .nm{font-size:17px;color:var(--ink)}
 .about-quote{grid-column:1/12;margin:0}
 .about-quote p{font:400 clamp(28px,3.2vw,46px)/1.32 var(--serif);color:var(--ink);text-wrap:pretty}
 .about-quote .q{color:var(--sage);font-family:var(--serif)}
@@ -405,6 +413,7 @@ main:focus{outline:none}
   .feat .main{grid-column:1/-1}.feat-body{grid-column:1/8}.feat .side{grid-column:8/13}
   .feat .d1{grid-column:1/7}.feat .d2{grid-column:7/13}
   .p-head .title{grid-column:1/-1}.p-head .prose{grid-column:1/8}.p-head .facts{grid-column:8/13}
+  .p-quote blockquote{grid-column:1/-1}.p-quote figcaption{grid-column:1/-1;grid-row:2;padding-top:0}
 }
 @media (max-width:820px){
   .install-grid{grid-template-columns:1fr;row-gap:36px;padding-inline:0;max-width:none}
@@ -604,6 +613,9 @@ const PROJECTS=[{
   intro:['The main kitchen is painted in Nearly Black, with leathered Titanium Gold stone worktops and a big central island. The range is finished in a colour of the client’s choosing, and at one end a full-height pantry is faced in a figured veneer that’s hard to walk past without stopping to look. Glazed wall cabinets with their own lighting keep the glassware on show.',
          'Step through the doorway and things calm down. The scullery is painted to match the range and takes the second sink, more glazed storage and a walk-in larder, and the same detailing carries on into the utility room and cloakroom.'],
   facts:[['Rooms','Kitchen, scullery, larder, utility room, cloakroom'],['Cabinetry','Painted in Nearly Black, with the scullery to match the range'],['Worktops','Leathered Titanium Gold stone'],['Range','In a colour of the client’s choosing'],['Service','Design, installation and project management'],['In collaboration with','Anne Curr Design']],
+  quote:{paras:['We have worked with Bespoke Interiors for many years, collaborating on projects for our prestigious clients, from design and ordering through to full installation, all project-managed by Bespoke Interiors.',
+                 'They consistently exceed both our expectations and those of our clients. We have enjoyed a tremendous working relationship with the team at Bespoke Interiors and look forward to continuing this for many more years to come.'],
+         name:'Anne Curr',org:'Anne Curr Design'},
   rows:[
     {cls:'',items:['p-71']},
     {cls:'',items:['p-05','p-21']},
@@ -640,6 +652,7 @@ if(pList)pList.innerHTML=PROJECTS.map(p=>`<article class="project" id="${p.id}" 
       <dl class="facts">${p.facts.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
     </div></div>
     <div class="rows">${p.rows.map(r=>`<div class="row ${r.cls}">${r.items.map(k=>itemHTML(p.id,k,'',p.title,r.items.length===1?' solo':'')).join('')}</div>`).join('')}</div>
+    ${p.quote?`<figure class="p-quote grid"><blockquote>${p.quote.paras.map((q,i,a)=>`<p>${i===0?'<span class="q" aria-hidden="true">“</span>':''}${esc(q)}${i===a.length-1?'<span class="q" aria-hidden="true">”</span>':''}</p>`).join('')}</blockquote><figcaption><span class="nm">${esc(p.quote.name)}</span>${esc(p.quote.org)}</figcaption></figure>`:''}
   </div>
 </article>`).join('');
 
